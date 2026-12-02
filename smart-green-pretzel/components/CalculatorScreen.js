@@ -1,9 +1,11 @@
 import { Text, View, TextInput, Pressable, StyleSheet } from 'react-native'
-import { Button } from '@react-navigation/elements'
+import { useNavigation } from '@react-navigation/native'
 import { useState } from 'react'
 
 
 export default function CalculatorScreen(){
+  const navigation = useNavigation()
+
   const [hours, setHours] = useState("")
   const [hRate, setHRate] = useState("")
   const [tRate, setTRate] = useState("")
@@ -42,7 +44,9 @@ export default function CalculatorScreen(){
   return (
     <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
       <View>
-        <Button screen="About" color="#531212" accesibilityLabel="Go to About section" style={{margin: 40}}>About</Button>
+        <Pressable onPress={() => {navigation.navigate("About")}} style={style.button1}>
+          <Text style={{color: "#c90076"}}>About</Text>
+        </Pressable>
 
         <Text style={style.label}>Number of hours:</Text>
         <TextInput
@@ -68,8 +72,8 @@ export default function CalculatorScreen(){
           keyboardType="decimal-pad"
         />
 
-        <Pressable style={style.button} onPress={calculatePay}>
-          <Text style={{color: "#2a024f"}}>Submit</Text>
+        <Pressable style={style.button2} onPress={calculatePay}>
+          <Text style={{color: "#346b94"}}>Submit</Text>
         </Pressable>
       </ View>
 
@@ -97,12 +101,21 @@ const style = StyleSheet.create({
     borderRadius: 3,
     padding: 10,
   },
-  button: {
+  button1: {
+    backgroundColor: "#f6becf",
+    paddingVertical: 12,
+    borderRadius: 20,
+    alignItems: 'center',
+    marginHorizontal: 40,
+    marginVertical: 20
+  },
+  button2: {
     backgroundColor: '#bedac4',
     paddingVertical: 12,
     borderRadius: 20,
     alignItems: 'center',
-    margin: 40
+    marginHorizontal: 40,
+    marginVertical: 20
   },
   label: {
     fontWeight: 'bold'
