@@ -1,4 +1,4 @@
-import { Text, View, TextInput, Pressable, StyleSheet, Keyboard, TouchableWithoutFeedback  } from 'react-native'
+import { Text, View, TextInput, Pressable, StyleSheet, Keyboard, TouchableWithoutFeedback } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { useState } from 'react'
 
@@ -42,56 +42,54 @@ export default function CalculatorScreen(){
   }
 
   return (
-    <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
-      <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
+    <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
+      <View>
+        <Pressable onPress={() => {navigation.navigate("About")}} style={style.button1}>
+          <Text style={{color: "#c90076"}}>About</Text>
+        </Pressable>
+        
+        <Text style={style.label}>Number of hours:</Text>
+        <TextInput
+          style={style.input}
+          onChangeText={setHours}
+          value={hours}
+          keyboardType="decimal-pad"
+        />
+        
+        <Text style={style.label}>Pay per hour:</Text>
+        <TextInput
+          style={style.input}
+          onChangeText={setHRate}
+          value={hRate}
+          keyboardType="decimal-pad"
+        />
+
+        <Text style={style.label}>Tax rate (%):</Text>
+        <TextInput
+          style={style.input}
+          onChangeText={setTRate}
+          value={tRate}
+          keyboardType="decimal-pad"
+        />
+
+        <Pressable style={style.button2} onPress={calculatePay}>
+          <Text style={{color: "#346b94"}}>Submit</Text>
+        </Pressable>
+      </ View>
+
+      {results && (
         <View>
-          <Pressable onPress={() => {navigation.navigate("About")}} style={style.button1}>
-            <Text style={{color: "#c90076"}}>About</Text>
-          </Pressable>
-          
-          <Text style={style.label}>Number of hours:</Text>
-          <TextInput
-            style={style.input}
-            onChangeText={setHours}
-            value={hours}
-            keyboardType="decimal-pad"
-          />
-          
-          <Text style={style.label}>Pay per hour:</Text>
-          <TextInput
-            style={style.input}
-            onChangeText={setHRate}
-            value={hRate}
-            keyboardType="decimal-pad"
-          />
+        <Text>Pay: ${results.pay}</Text>
 
-          <Text style={style.label}>Tax rate (%):</Text>
-          <TextInput
-            style={style.input}
-            onChangeText={setTRate}
-            value={tRate}
-            keyboardType="decimal-pad"
-          />
+        <Text>Overtime Pay: ${results.overtime}</Text>
 
-          <Pressable style={style.button2} onPress={calculatePay}>
-            <Text style={{color: "#346b94"}}>Submit</Text>
-          </Pressable>
-        </ View>
+        <Text>Total Pay: ${results.total}</Text>
 
-        {results && (
-          <View>
-          <Text>Pay: ${results.pay}</Text>
+        <Text>Tax: ${results.tax}</Text>
+        </View>
+      )}
 
-          <Text>Overtime Pay: ${results.overtime}</Text>
-
-          <Text>Total Pay: ${results.total}</Text>
-
-          <Text>Tax: ${results.tax}</Text>
-          </View>
-        )}
-
-      </View>
-    </TouchableWithoutFeedback>
+    </View>
   );
 }
 
